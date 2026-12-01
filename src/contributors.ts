@@ -1,3 +1,4 @@
 export const contributorUsernames = [
-    "kamiri-charles"
+    "kamiri-charles",
+    "Maxugoski"
 ]
