@@ -16,11 +16,17 @@ export function startGameLoop(
 		drawPlayer(ctx, player);
 	}
 
+	let animationFrameId = 0;
+
 	function loop() {
 		update();
 		draw();
-		requestAnimationFrame(loop);
+		animationFrameId = requestAnimationFrame(loop);
 	}
 
 	loop();
+
+	return () => {
+		cancelAnimationFrame(animationFrameId);
+	};
 }
