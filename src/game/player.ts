@@ -1,3 +1,5 @@
+import { playWallBumpSound } from "./sound";
+
 export interface Player {
 	x: number;
 	y: number;
@@ -28,10 +30,16 @@ export function updatePlayer(
 	player.dx = 0;
 	if (keys.left) player.dx = -player.speed;
 	if (keys.right) player.dx = player.speed;
+	const prevX = player.x;
 	player.x += player.dx;
 
-	// Clamp to canvas
-	player.x = Math.max(0, Math.min(canvasWidth - player.width, player.x));
+	// Clamp to canvas and play a subtle bump sound on initial wall contact
+	const maxX = canvasWidth - player.width;
+	const clampedX = Math.max(0, Math.min(maxX, player.x));
+	if (clampedX !== player.x && prevX !== clampedX) {
+		playWallBumpSound();
+	}
+	player.x = clampedX;
 }
 
 export function drawPlayer(ctx: CanvasRenderingContext2D, player: Player) {
