@@ -44,8 +44,8 @@ export function updatePlayer(
     }
 }
 
-export function changeColor(): string {
-	let colors = ["#4ca7af", "#0e0b6e", "#793d8f", "#ae0f0f",];
+export function changeColor(currentColor?: string): string {
+	const colors = ["#4ca7af", "#0e0b6e", "#793d8f", "#ae0f0f"].filt
 	return colors[Math.floor(Math.random() * colors.length)];
 }
 
